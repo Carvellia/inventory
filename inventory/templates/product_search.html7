@@ -1,0 +1,14 @@
+<h1>Search Product</h1>
+
+<form method="GET">
+    <input type="text" name="q" placeholder="Enter Product Number">
+    <button type="submit">Search</button>
+</form>
+
+{% if results %}
+<ul>
+{% for product in results %}
+<li>{{ product.ProductName }} - {{ product.ProductNumber }}</li>
+{% endfor %}
+</ul>
+{% endif %}

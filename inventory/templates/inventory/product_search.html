@@ -1,0 +1,39 @@
+{% extends 'inventory/base.html' %}
+{% block content %}
+<h2>Search Products</h2>
+<form method="GET">
+    <div class="input-group mb-3">
+        <input type="text" name="q" class="form-control" 
+               placeholder="Enter Product Number" value="{{ query }}">
+        <button class="btn btn-dark" type="submit">Search</button>
+    </div>
+</form>
+{% if query %}
+    {% if results %}
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Product Number</th>
+                <th>Product Date</th>
+                <th>Department</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in results %}
+            <tr>
+                <td>{{ product.ProductID }}</td>
+                <td>{{ product.ProductName }}</td>
+                <td>{{ product.ProductNumber }}</td>
+                <td>{{ product.ProductDate }}</td>
+                <td>{{ product.DepartmentNumber }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No results found for "{{ query }}"</p>
+    {% endif %}
+{% endif %}
+{% endblock %}
